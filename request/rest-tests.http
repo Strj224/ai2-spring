@@ -1,0 +1,123 @@
+### GET all locations
+GET http://localhost:8080/api/locations
+Accept: application/json
+
+
+### POST create location (OK)
+POST http://localhost:8080/api/locations
+Content-Type: application/json
+
+{
+  "city": "Warsaw",
+  "country": "Poland"
+}
+
+
+### POST wrong location (BAD REQUEST)
+POST http://localhost:8080/api/locations
+Content-Type: application/json
+
+{
+}
+
+
+### GET location by ID (OK)
+GET http://localhost:8080/api/locations/1
+Accept: application/json
+
+
+### GET location by ID (NOT FOUND)
+GET http://localhost:8080/api/locations/999
+Accept: application/json
+
+
+### PUT update location (OK)
+PUT http://localhost:8080/api/locations/1
+Content-Type: application/json
+
+{
+  "city": "Warszawa",
+  "country": "Polska"
+}
+
+
+### PATCH update location (OK)
+PATCH http://localhost:8080/api/locations/1
+Content-Type: application/json
+
+{
+  "city": "Warsaw-Center"
+}
+
+
+### DELETE location (OK)
+DELETE http://localhost:8080/api/locations/1
+
+
+### DELETE location (NOT FOUND)
+DELETE http://localhost:8080/api/locations/999
+
+
+#########################################################
+# METEO ENTITY TESTS
+#########################################################
+
+### GET all meteo
+GET http://localhost:8080/api/meteo
+Accept: application/json
+
+
+### POST create meteo (OK)
+POST http://localhost:8080/api/meteo
+Content-Type: application/json
+
+{
+  "temperature": 14,
+  "date": "2025-01-01",
+  "location": "http://localhost:8080/api/locations/2"
+}
+
+
+### POST create meteo (BAD REQUEST)
+POST http://localhost:8080/api/meteo
+Content-Type: application/json
+
+{
+  "temperature": 14
+}
+
+
+### GET meteo by ID (OK)
+GET http://localhost:8080/api/meteo/1
+Accept: application/json
+
+
+### PUT update meteo (OK)
+PUT http://localhost:8080/api/meteo/1
+Content-Type: application/json
+
+{
+  "temperature": 18,
+  "date": "2025-01-02",
+  "location": "http://localhost:8080/api/locations/2"
+}
+
+
+### DELETE meteo (OK)
+DELETE http://localhost:8080/api/meteo/1
+
+
+#########################################################
+# QUERY METHODS
+#########################################################
+
+### findByCountry
+GET http://localhost:8080/api/locations/search/findByCountry?country=Poland
+
+
+### findByCity
+GET http://localhost:8080/api/locations/search/findByCity?city=Warsaw
+
+
+### find meteo newer than date for location
+GET http://localhost:8080/api/meteo/search/findByDateGreaterThanEqualAndLocation?date=2025-01-01&location=http://localhost:8080/api/locations/2
