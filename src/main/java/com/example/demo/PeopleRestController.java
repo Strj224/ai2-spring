@@ -9,18 +9,17 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/people")
+@CrossOrigin(origins = "http://localhost:4200")
 public class PeopleRestController {
 
     @Autowired
     private PeopleService peopleService;
 
-    // GET ALL
     @GetMapping
     public List<Person> getAllPeople() {
         return peopleService.getPeople();
     }
 
-    // GET ONE
     @GetMapping("/{id}")
     public ResponseEntity<Person> getPerson(@PathVariable int id) {
         Person p = peopleService.getPerson(id);
@@ -30,14 +29,12 @@ public class PeopleRestController {
         return ResponseEntity.ok(p);
     }
 
-    // POST – ADD
     @PostMapping
     public ResponseEntity<Person> addPerson(@RequestBody Person person) {
         peopleService.addPerson(person);
         return ResponseEntity.status(HttpStatus.CREATED).body(person);
     }
 
-    // PUT – UPDATE
     @PutMapping("/{id}")
     public ResponseEntity<Person> updatePerson(@PathVariable int id, @RequestBody Person person) {
         if (peopleService.getPerson(id) == null) {
@@ -48,7 +45,6 @@ public class PeopleRestController {
         return ResponseEntity.ok(person);
     }
 
-    // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePerson(@PathVariable int id) {
         if (peopleService.getPerson(id) == null) {

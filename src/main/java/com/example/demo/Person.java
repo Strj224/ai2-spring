@@ -4,13 +4,17 @@ public class Person {
 
     private String firstName;
     private String familyName;
+    private Integer age;
+    private Address address;
 
     public Person() {
     }
 
-    public Person(String firstName, String familyName) {
+    public Person(String firstName, String familyName, Integer age, Address address) {
         this.firstName = firstName;
         this.familyName = familyName;
+        this.age = age;
+        this.address = address;
     }
 
     public String getFirstName() {
@@ -27,5 +31,21 @@ public class Person {
 
     public void setFamilyName(String familyName) {
         this.familyName = familyName;
+    }
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
     }
 }

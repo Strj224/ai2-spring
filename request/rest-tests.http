@@ -1,0 +1,58 @@
+### GET all (OK)
+GET http://localhost:53949/api/people
+Accept: application/json
+
+
+### GET one (OK)
+GET http://localhost:53949/api/people/0
+Accept: application/json
+
+
+### GET one (NOT FOUND - 404)
+GET http://localhost:53949/api/people/999
+Accept: application/json
+
+
+### POST add (OK - CREATED)
+POST http://localhost:53949/api/people
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "familyName": "Nowy"
+}
+
+
+### POST add (NOT OK - BAD REQUEST, np. brak danych)
+POST http://localhost:53949/api/people
+Content-Type: application/json
+
+{}
+
+
+### PUT update (OK)
+PUT http://localhost:53949/api/people/0
+Content-Type: application/json
+
+{
+  "firstName": "Updated",
+  "familyName": "Person"
+}
+
+
+### PUT update (NOT FOUND - 404)
+PUT http://localhost:53949/api/people/999
+Content-Type: application/json
+
+{
+  "firstName": "X",
+  "familyName": "Y"
+}
+
+
+### DELETE (OK - NO CONTENT)
+DELETE http://localhost:53949/api/people/0
+
+
+### DELETE (NOT FOUND - 404)
+DELETE http://localhost:53949/api/people/999
